@@ -1,0 +1,12 @@
+.venv/
+.venv-research/
+__pycache__/
+*.sqlite3*
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+.pytest_cache/
+artifacts/
+datasets/

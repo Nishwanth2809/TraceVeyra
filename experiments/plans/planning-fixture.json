@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "experiment_id": "planning-fixture-v1",
+  "dataset": {
+    "name": "illustrative-only",
+    "version": "v1",
+    "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "kind": "fixture",
+    "license_review": "pending"
+  },
+  "split_policy": "incident_group",
+  "splits": {
+    "train": [
+      {
+        "incident_id": "i001",
+        "group_id": "g001",
+        "application_id": "demo"
+      }
+    ],
+    "validation": [
+      {
+        "incident_id": "i002",
+        "group_id": "g002",
+        "application_id": "demo"
+      }
+    ],
+    "test": [
+      {
+        "incident_id": "i003",
+        "group_id": "g003",
+        "application_id": "demo"
+      }
+    ]
+  },
+  "methods": [
+    "fixed",
+    "availability_normalized",
+    "quality_weighted",
+    "quality_graph_deployment"
+  ],
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "tuning_budget_per_method": 20,
+  "missingness": [
+    {
+      "id": "control",
+      "kind": "none",
+      "fraction": 0,
+      "modalities": [],
+      "service_ids": [],
+      "stale_after_seconds": 0
+    },
+    {
+      "id": "random-30",
+      "kind": "random",
+      "fraction": 0.3,
+      "modalities": [
+        "logs",
+        "metrics",
+        "traces"
+      ],
+      "service_ids": [],
+      "stale_after_seconds": 0
+    },
+    {
+      "id": "service-logs",
+      "kind": "service_specific",
+      "fraction": 1,
+      "modalities": [
+        "logs"
+      ],
+      "service_ids": [
+        "service-a"
+      ],
+      "stale_after_seconds": 0
+    },
+    {
+      "id": "stale-metrics",
+      "kind": "stale",
+      "fraction": 1,
+      "modalities": [
+        "metrics"
+      ],
+      "service_ids": [],
+      "stale_after_seconds": 60
+    },
+    {
+      "id": "collector-outage",
+      "kind": "correlated_outage",
+      "fraction": 1,
+      "modalities": [
+        "logs",
+        "traces"
+      ],
+      "service_ids": [
+        "service-a",
+        "service-b"
+      ],
+      "stale_after_seconds": 0
+    }
+  ]
+}

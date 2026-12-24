@@ -1,0 +1,271 @@
+[
+  {
+    "id": "ROB-01",
+    "title": "ARMOR: A Robust Self-Supervised Framework for Root Cause Analysis in Microservices under Missing Modality",
+    "authors": [
+      "Wenzhuo Qian",
+      "Hailiang Zhao",
+      "Ziqi Wang",
+      "Zhipeng Gao",
+      "Jiayi Chen",
+      "Zhiwei Ling",
+      "Shuiguang Deng"
+    ],
+    "year": 2026,
+    "venue": "ASE 2026 (acceptance reported by authors)",
+    "publication_status": "Author version v3 reports accepted ASE 2026; publisher Version of Record not independently accessed",
+    "verified_url": "https://arxiv.org/abs/2603.25538v3",
+    "additional_urls": [
+      "https://arxiv.org/html/2603.25538v3",
+      "https://hliangzhao.me/works/armor.html"
+    ],
+    "methodology": "Separate modality encoders, missing-aware gated fusion and self-supervised reconstruction support diagnosis with service-graph dependencies.",
+    "dataset": "Two multimodal microservice datasets: e-commerce testbed and International AIOps Challenge 2021 banking-system archive.",
+    "evaluation_metrics": [
+      "AD/FT precision, recall, F1",
+      "RCL Top@1, Top@3, Avg@5",
+      "complete collapse and fine-grained missingness"
+    ],
+    "limitations": "Author-reported: historical archives must be structurally complete enough for reconstruction; persistent modality absence beyond training dropout weakens that signal. Controlled testbeds limit industrial generalization. Reviewer: no TraceVeyra reproduction yet.",
+    "relevance": "Direct overlapping prior art; missing-aware fusion plus topology cannot itself establish novelty.",
+    "verification_depth": "Opened author abstract/version history and v3 full HTML, including methods, evaluation and threats; publisher DOI access failed.",
+    "accessed_date": "2026-12-24",
+    "domain": "microservice RCA"
+  },
+  {
+    "id": "ROB-02",
+    "title": "Are Multimodal Transformers Robust to Missing Modality?",
+    "authors": [
+      "Mengmeng Ma",
+      "Jian Ren",
+      "Long Zhao",
+      "Davide Testuggine",
+      "Xi Peng"
+    ],
+    "year": 2022,
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "publication_status": "Peer-reviewed conference paper; CVF accepted-paper PDF",
+    "verified_url": "https://openaccess.thecvf.com/content/CVPR2022/papers/Ma_Are_Multimodal_Transformers_Robust_to_Missing_Modality_CVPR_2022_paper.pdf#page=1",
+    "additional_urls": [
+      "https://arxiv.org/abs/2204.05454"
+    ],
+    "methodology": "Benchmarks incomplete-input transformers; multi-task optimization and differentiable fusion search improve modality-loss robustness.",
+    "dataset": "MM-IMDb, UPMC Food-101, Hateful Memes.",
+    "evaluation_metrics": [
+      "macro F1",
+      "classification accuracy",
+      "AUROC",
+      "full-to-missing performance degradation"
+    ],
+    "limitations": "Author finding: preferred fusion depends on dataset. Reviewer inference: image/text results do not establish telemetry-RCA performance.",
+    "relevance": "Motivates matched missingness conditions and unimodal comparators; indirect methodological evidence only.",
+    "verification_depth": "Opened CVF PDF; checked author list, abstract, method summary and dataset/metric tables. Direct unfragmented URL fetch failed; indexed PDF opened.",
+    "accessed_date": "2026-12-24",
+    "domain": "vision-language; not RCA"
+  },
+  {
+    "id": "ROB-03",
+    "title": "Multimodal Prompting With Missing Modalities for Visual Recognition",
+    "authors": [
+      "Yi-Lun Lee",
+      "Yi-Hsuan Tsai",
+      "Wei-Chen Chiu",
+      "Chen-Yu Lee"
+    ],
+    "year": 2023,
+    "venue": "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "publication_status": "Peer-reviewed conference paper; CVF accepted-paper PDF",
+    "verified_url": "https://openaccess.thecvf.com/content/CVPR2023/papers/Lee_Multimodal_Prompting_With_Missing_Modalities_for_Visual_Recognition_CVPR_2023_paper.pdf#page=1",
+    "additional_urls": [],
+    "methodology": "Missing-aware prompts adapt a frozen multimodal transformer for incomplete training and inference inputs.",
+    "dataset": "MM-IMDb, UPMC Food-101, Hateful Memes.",
+    "evaluation_metrics": [
+      "macro F1",
+      "classification accuracy",
+      "AUROC",
+      "missing-rate sensitivity"
+    ],
+    "limitations": "Author discussion: prompt design trades performance against stability. Reviewer inference: pretrained image/text backbone is not a suitable default telemetry implementation.",
+    "relevance": "Separate training-time missingness from inference-time loss; no evidence that prompting improves microservice diagnosis.",
+    "verification_depth": "Opened CVF PDF; checked authors, abstract, experimental datasets/metrics and performance-sensitivity discussion.",
+    "accessed_date": "2026-12-24",
+    "domain": "vision-language; not RCA"
+  },
+  {
+    "id": "ROB-04",
+    "title": "Missing Modality Robustness in Semi-Supervised Multi-Modal Semantic Segmentation",
+    "authors": [
+      "Harsh Maheshwari",
+      "Yen-Cheng Liu",
+      "Zsolt Kira"
+    ],
+    "year": 2024,
+    "venue": "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)",
+    "publication_status": "Peer-reviewed conference paper; CVF accepted-paper PDF",
+    "verified_url": "https://openaccess.thecvf.com/content/WACV2024/papers/Maheshwari_Missing_Modality_Robustness_in_Semi-Supervised_Multi-Modal_Semantic_Segmentation_WACV_2024_paper.pdf#page=1",
+    "additional_urls": [],
+    "methodology": "Linear Fusion and M3L use a multimodal EMA teacher to train masked-modality students with limited labels.",
+    "dataset": "Stanford Indoor and SUN RGBD, with separate training/validation/test partitions.",
+    "evaluation_metrics": [
+      "mIoU",
+      "MM-Robust average across RGBD/RGB/depth inputs",
+      "mean class and pixel accuracy in appendix"
+    ],
+    "limitations": "Reviewer inference: two indoor RGB-depth datasets do not test stale logs, missing traces or correlated telemetry outages.",
+    "relevance": "Supports independent validation partitions and testing both complete and incomplete inputs; indirect transfer only.",
+    "verification_depth": "Opened CVF PDF; checked authors, methods and Section 4 benchmark, partitions and metrics.",
+    "accessed_date": "2026-12-24",
+    "domain": "RGB-depth segmentation; not RCA"
+  },
+  {
+    "id": "ROB-05",
+    "title": "Conformal Risk Control",
+    "authors": [
+      "Anastasios N. Angelopoulos",
+      "Stephen Bates",
+      "Adam Fisch",
+      "Lihua Lei",
+      "Tal Schuster"
+    ],
+    "year": 2024,
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "publication_status": "Peer-reviewed conference paper; official ICLR proceedings",
+    "verified_url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/f3549ef9b5ff520a7e41ff3cc306ab2b-Abstract-Conference.html",
+    "additional_urls": [
+      "https://proceedings.iclr.cc/paper_files/paper/2024/file/f3549ef9b5ff520a7e41ff3cc306ab2b-Paper-Conference.pdf"
+    ],
+    "methodology": "Calibrates nested predictions to control expected bounded monotone loss under stated exchangeability assumptions.",
+    "dataset": "Examples include MS COCO, ImageNet hierarchy and Natural Questions.",
+    "evaluation_metrics": [
+      "false-negative risk",
+      "hierarchical graph-distance loss",
+      "token-F1 loss",
+      "prediction-set size"
+    ],
+    "limitations": "Theorem assumptions restrict guarantees; reviewer inference: time-dependent incidents and unknown shifts require additional justification.",
+    "relevance": "Distinguishes calibrated risk control from a heuristic abstention threshold; no automatic RCA guarantee.",
+    "verification_depth": "Opened official metadata and PDF; checked algorithm assumptions and named worked examples.",
+    "accessed_date": "2026-12-24",
+    "domain": "general risk calibration; not RCA"
+  },
+  {
+    "id": "ROB-06",
+    "title": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection",
+    "authors": [
+      "Siwon Kim",
+      "Kukjin Choi",
+      "Hyun-Soo Choi",
+      "Byunghan Lee",
+      "Sungroh Yoon"
+    ],
+    "year": 2022,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence 36(7):7194–7201",
+    "publication_status": "Peer-reviewed conference paper; official AAAI PDF",
+    "verified_url": "https://cdn.aaai.org/ojs/20680/20680-13-24693-1-2-20220628.pdf#page=1",
+    "additional_urls": [
+      "https://doi.org/10.1609/aaai.v36i7.20680",
+      "https://arxiv.org/abs/2109.05257"
+    ],
+    "methodology": "Analyzes point-adjustment inflation using random/untrained baselines and proposes stricter anomaly evaluation.",
+    "dataset": "SWaT, WADI, SMD, MSL, SMAP.",
+    "evaluation_metrics": [
+      "raw F1",
+      "point-adjusted F1",
+      "PA%K protocol",
+      "ranking correlations"
+    ],
+    "limitations": "Reviewer inference: anomaly-segment evaluation differs from incident-level root-cause ranking; transfer the evaluation caution, not numerical scores.",
+    "relevance": "Do not inflate telemetry detection claims through label-dependent adjustment or weak baselines.",
+    "verification_depth": "Opened official PDF; checked author/venue header, protocol critique, datasets and evaluation. AAAI article page denied access.",
+    "accessed_date": "2026-12-24",
+    "domain": "time-series anomaly evaluation; related subsystem"
+  },
+  {
+    "id": "ROB-07",
+    "title": "Anomaly Detection in Time Series: A Comprehensive Evaluation",
+    "authors": [
+      "Sebastian Schmidl",
+      "Phillip Wenig",
+      "Thorsten Papenbrock"
+    ],
+    "year": 2022,
+    "venue": "Proceedings of the VLDB Endowment 15(9):1779–1797",
+    "publication_status": "Peer-reviewed journal/proceedings article; official PVLDB PDF and author artifact opened",
+    "verified_url": "https://vldb.org/pvldb/vol15/p1779-wenig.pdf",
+    "additional_urls": [
+      "https://timeeval.github.io/evaluation-paper/",
+      "https://doi.org/10.14778/3538598.3538602"
+    ],
+    "methodology": "Compares diverse anomaly-detection families across heterogeneous real and synthetic series, including effectiveness and resource behavior.",
+    "dataset": "TimeEval collection of diverse time-series datasets and GutenTAG synthetic anomalies; no microservice-RCA benchmark asserted.",
+    "evaluation_metrics": [
+      "AUC-ROC",
+      "AUC-PR",
+      "range-based precision-recall AUC",
+      "runtime and memory"
+    ],
+    "limitations": "Author-reported: compares concrete implementations, not all possible implementations of each concept; tuning may be suboptimal. Reviewer: no RCA capability established.",
+    "relevance": "Justifies simple CPU baselines, broad comparisons and measuring overhead before introducing deep models.",
+    "verification_depth": "Opened official 19-page PVLDB PDF: citation/header, metric definitions, experimental setup and implementation/tuning limitations; also checked author artifact. No reproduction.",
+    "accessed_date": "2026-12-24",
+    "domain": "time-series anomaly evaluation; related subsystem"
+  },
+  {
+    "id": "ROB-08",
+    "title": "Trusted Multi-View Classification",
+    "authors": [
+      "Zongbo Han",
+      "Changqing Zhang",
+      "Huazhu Fu",
+      "Joey Tianyi Zhou"
+    ],
+    "year": 2021,
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "publication_status": "Peer-reviewed conference paper; author PDF identifies ICLR 2021 publication",
+    "verified_url": "https://arxiv.org/abs/2102.02051",
+    "additional_urls": [
+      "https://arxiv.org/pdf/2102.02051",
+      "https://openreview.net/forum?id=OOsR8BzCnl5"
+    ],
+    "methodology": "Models per-view evidence with Dirichlet distributions and combines opinions using Dempster–Shafer fusion.",
+    "dataset": "Handwritten, CUB, PIE, Caltech101, Scene15, HMDB.",
+    "evaluation_metrics": [
+      "classification accuracy",
+      "AUROC",
+      "noise robustness",
+      "uncertainty-threshold behavior"
+    ],
+    "limitations": "Reviewer inference: evidential uncertainty is not automatically calibrated under correlated telemetry failures; no service-level RCA evaluation.",
+    "relevance": "Foundational prior art against claiming sample-dependent quality-aware evidence fusion itself is novel.",
+    "verification_depth": "Opened arXiv metadata and full PDF, including experiment tables and publication header; OpenReview forum verification wall.",
+    "accessed_date": "2026-12-24",
+    "domain": "general multiview classification; not RCA"
+  },
+  {
+    "id": "ROB-09",
+    "title": "SelectiveNet: A Deep Neural Network with an Integrated Reject Option",
+    "authors": [
+      "Yonatan Geifman",
+      "Ran El-Yaniv"
+    ],
+    "year": 2019,
+    "venue": "International Conference on Machine Learning; PMLR 97:2151–2159",
+    "publication_status": "Peer-reviewed conference paper; official PMLR proceedings",
+    "verified_url": "https://proceedings.mlr.press/v97/geifman19a.html",
+    "additional_urls": [
+      "https://proceedings.mlr.press/v97/geifman19a/geifman19a.pdf"
+    ],
+    "methodology": "Jointly trains prediction and rejection to optimize selective risk at a target coverage.",
+    "dataset": "CIFAR-10, SVHN, Cats vs. Dogs, Concrete Compressive Strength.",
+    "evaluation_metrics": [
+      "risk-coverage trade-off",
+      "classification error on accepted samples",
+      "selective regression MSE"
+    ],
+    "limitations": "Reviewer inference: supervised selective prediction is not missing-data diagnosis; rejecting hard cases can distort apparent accuracy.",
+    "relevance": "Foundational justification for reporting coverage/abstention together with accuracy; does not require adopting deep networks.",
+    "verification_depth": "Opened official metadata and PDF; checked dataset and risk/coverage experiments.",
+    "accessed_date": "2026-12-24",
+    "domain": "general selective prediction; not RCA"
+  }
+]

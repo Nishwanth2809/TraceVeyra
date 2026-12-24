@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceVeyra / Incident lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f2;color:#20201e;font:16px Arial,sans-serif}main,nav{width:min(1120px,92%);margin:auto}header{background:#1c1d1b;color:white}nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:22px 0}strong{font-size:24px;letter-spacing:-1px}strong span{color:#ff7657}a{color:inherit;text-underline-offset:5px}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-2px;margin:30px 0 5px}p{line-height:1.5;color:#62625e;margin:10px 0}small,label,th{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px}label{display:grid;gap:10px;flex:1}select,button{background:white;font:16px Arial;border:1px solid #c9c8c3;border-radius:6px;padding:13px;color:inherit}button{cursor:pointer;background:#b63419;color:white;border:1px solid transparent;font-weight:bold}button:hover{background:#92220c}button:disabled{opacity:.55}.controls{align-items:end;margin:28px 0}.panel{background:white;border:1px solid #dedcd4;border-radius:12px;padding:26px;margin:18px 0}.hero{background:#20211f;color:white;border:none}.hero p{color:#d0d1cb}.hero small{color:#ff9678}h2{font-size:32px;margin:10px 0;letter-spacing:-1px}.hero div{flex:1;min-width:185px}.hero b{display:block;margin-top:10px;font-size:21px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;margin-top:20px;white-space:nowrap}th,td{padding:16px 14px 16px 0;border-bottom:1px solid #e6e5e0}th{color:#656661}td:first-child{font-weight:bold}.bar{display:inline-block;width:80px;height:8px;background:#e7e8e4;margin-right:12px}.bar i{display:block;height:8px;background:#d94b2a}#error{color:#ad3013}footer{margin:22px 0 50px;color:#666;font-size:14px}#history{max-width:210px}@media(max-width:660px){label,button{min-width:100%}.panel{padding:18px}}
+</style>
+<header><nav><strong>Trace<span>Veyra</span></strong><small>Team Socratic / Local lab</small><a href="/api/export.csv">Export trials ↓</a></nav></header>
+<main><h1>Checkout diagnosis</h1><p>Run a simulated purchase. Change the evidence to replay the same request.</p>
+<div class="flex controls"><label>Inject a fault<select id="fault"><option value="Healthy">No fault</option><option selected value="Activation">Activation timeout</option><option value="Payments">Payment timeout</option><option value="Checkout">Checkout timeout</option></select></label>
+<label>Evidence for diagnosis<select id="mode"><option value="full">All signals</option><option value="nolog">Hide logs</option><option value="status">HTTP status only</option></select></label>
+<button id="run">Run checkout</button></div>
+<p id="error" role="alert"></p>
+<div class="panel hero flex" aria-live="polite"><div><small>Adaptive diagnosis</small><h2 id="winner">Ready</h2></div><div><small>Fixed weights</small><b id="fixed">—</b></div><div><small>Mock charges</small><b id="charges">—</b></div><div><small>Account access</small><b id="access">—</b></div></div>
+<div class="panel"><div class="flex"><strong>Service evidence</strong><label style="flex:0">Recent request<select id="history"><option>None</option></select></label></div>
+<p id="insight">Choose a fault and run checkout to collect evidence.</p>
+<div class="scroll"><table><thead><tr><th>Service</th><th>HTTP</th><th>Total</th><th>Own time</th><th>Evidence</th><th>Score</th></tr></thead><tbody id="body"></tbody></table></div>
+<p id="log"></p></div><footer>Own time excludes calls to other services. Scores measure available evidence, not probabilities. Only services called during the request appear.</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+async function api(path,options){const r=await fetch('/api/'+path,options);if(!r.ok)throw Error('Request failed ('+r.status+'). Check that the server is running.');return r.json()}
+async function historyList(){const keys=await api('history');el('history').replaceChildren(...keys.map(key=>new Option(key.slice(0,12),key)))}
+function draw(r){
+for(const [id,v] of Object.entries({winner:r.adaptive,fixed:r.fixed,charges:r.charges,access:r.access?'Granted':'Locked'}))el(id).textContent=v;
+el('insight').textContent=r.adaptive==='Inconclusive'?'Insufficient evidence. Restore timing data or service logs before choosing a cause.':r.adaptive==='Healthy'?'All called services returned success.':'Inspect '+r.adaptive+' first. A caller may report an error while waiting on another service.';
+el('body').replaceChildren();const ms=x=>x==null?'—':x.toFixed(1)+' ms';
+for(const s of r.ranking){const tr=el('body').insertRow();for(const v of [s.name,s.status,ms(s.ms),ms(s.self_ms),s.reasons.join(', ')||'No alert'])tr.insertCell().textContent=v;
+const c=tr.insertCell(),bar=document.createElement('span');bar.className='bar';bar.appendChild(document.createElement('i')).style.width=s.adaptive*100+'%';c.append(bar,s.adaptive.toFixed(2))}
+el('log').textContent=r.mode==='full'?r.ranking.filter(s=>s.log).map(s=>s.name+' / '+s.log).join(' '):'Logs hidden for this replay.';
+}
+async function act(action){el('error').textContent='';for(const c of document.querySelectorAll('button,select'))c.disabled=true;
+try{if(action==='init')await historyList();const mode=el('mode').value;
+if(action==='new'){const r=await api('run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:el('fault').value,mode})});await historyList();el('history').value=r.id;draw(r)}
+else if(el('history').value)draw(await api('replay/'+el('history').value+'?mode='+mode))}
+catch(e){el('error').textContent=e.message}finally{for(const c of document.querySelectorAll('button,select'))c.disabled=false}}
+el('run').onclick=()=>act('new');el('history').onchange=el('mode').onchange=()=>act('replay');act('init');
+</script></html>

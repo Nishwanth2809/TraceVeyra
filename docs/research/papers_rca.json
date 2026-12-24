@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "accessed_date": "2026-12-24",
+  "scope": "RCA primary-source literature extraction; metadata verified; depth varies explicitly per entry; not replication",
+  "papers": [
+    {
+      "id": "rca-01",
+      "title": "RCAEval: A Benchmark for Root Cause Analysis of Microservice Systems with Telemetry Data",
+      "authors": [
+        "Luan Pham",
+        "Hongyu Zhang",
+        "Huong Ha",
+        "Flora Salim",
+        "Xiuzhen Zhang"
+      ],
+      "year": 2025,
+      "venue": "Companion Proceedings of the ACM Web Conference 2025 (WWW Companion)",
+      "publication_status": "Published conference companion paper",
+      "verified_url": "https://arxiv.org/html/2412.17015v5",
+      "additional_urls": [
+        "https://doi.org/10.1145/3701716.3715290",
+        "https://github.com/phamquiluan/RCAEval"
+      ],
+      "methodology": "Benchmark and reproducible baseline framework for service- and indicator-level RCA.",
+      "dataset": "RE1/RE2/RE3; Online Boutique, Sock Shop, Train Ticket. RE1 metrics only; RE2/RE3 multi-source. Paper describes 735 cases total.",
+      "evaluation_metrics": [
+        "AC@k",
+        "Avg@k"
+      ],
+      "limitations": {
+        "author_reported": "Preliminary evaluation covers a subset of baselines and faults.",
+        "reviewer_inference": "Injected-case success does not establish robustness to structured telemetry loss or deployment confounding."
+      },
+      "relevance": "Primary candidate benchmark; pin a version and distinguish metric-only from multimodal suites.",
+      "verification_depth": "Primary HTML: metadata, dataset section, evaluation metrics and preliminary evaluation read.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-02",
+      "title": "BARO: Robust Root Cause Analysis for Microservices via Multivariate Bayesian Online Change Point Detection",
+      "authors": [
+        "Luan Pham",
+        "Huong Ha",
+        "Hongyu Zhang"
+      ],
+      "year": 2024,
+      "venue": "Proceedings of the ACM on Software Engineering 1, FSE, Article 98",
+      "publication_status": "Published peer-reviewed FSE journal-track paper",
+      "verified_url": "https://arxiv.org/html/2405.09330v1",
+      "additional_urls": [
+        "https://doi.org/10.1145/3660805"
+      ],
+      "methodology": "Multivariate Bayesian online change-point detection plus robust nonparametric metric scoring.",
+      "dataset": "300 injected cases across Online Boutique, Sock Shop and Train Ticket.",
+      "evaluation_metrics": [
+        "Precision/recall/F1 for detection",
+        "AC@1/3/5",
+        "Avg@k",
+        "Running time"
+      ],
+      "limitations": {
+        "author_reported": "Four fault types, one deployment and collection strategy per system; stated anomaly/propagation assumptions.",
+        "reviewer_inference": "Metrics-only robustness to onset error differs from missing-modality robustness."
+      },
+      "relevance": "Essential lightweight statistical comparator; onset-time uncertainty is already studied.",
+      "verification_depth": "Primary HTML: metadata, method, dataset, metrics and threats sections read.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-03",
+      "title": "Robust Failure Diagnosis of Microservice System Through Multimodal Data",
+      "short_name": "DiagFusion",
+      "authors": [
+        "Shenglin Zhang",
+        "Pengxiang Jin",
+        "Zihan Lin",
+        "Yongqian Sun",
+        "Bicheng Zhang",
+        "Sibo Xia",
+        "Zhengdan Li",
+        "Zhenyu Zhong",
+        "Minghua Ma",
+        "Wa Jin",
+        "Dai Zhang",
+        "Zhenyu Zhu",
+        "Dan Pei"
+      ],
+      "year": 2023,
+      "venue": "IEEE Transactions on Services Computing 16(6)",
+      "publication_status": "Published peer-reviewed journal article",
+      "verified_url": "https://nkcs.iops.ai/wp-content/uploads/2025/09/Robust_Failure_Diagnosis_of_Microservice_System_Through_Multimodal_Data.pdf",
+      "additional_urls": [
+        "https://doi.org/10.1109/TSC.2023.3290018",
+        "https://arxiv.org/abs/2302.10512"
+      ],
+      "methodology": "Event embedding, augmentation and GNN diagnosis; deployment information and traces form a dependency graph.",
+      "dataset": "GAIA and a private commercial-bank management-system dataset.",
+      "evaluation_metrics": [
+        "A@k",
+        "Avg@5",
+        "Weighted precision/recall/F1 for failure type"
+      ],
+      "limitations": {
+        "author_reported": "Limited system/fault coverage; bank data unavailable under NDA. Authors state any two modalities can suffice.",
+        "reviewer_inference": "This is not evidence of tested reliability calibration across structured loss severities."
+      },
+      "relevance": "Direct novelty counterexample for simply combining modalities, deployment structure and graphs.",
+      "verification_depth": "Published primary PDF: metadata, experiment setup, metrics, deployment graph and modality-availability discussion read.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-04",
+      "title": "MicroRank: End-to-End Latency Issue Localization with Extended Spectrum Analysis in Microservice Environments",
+      "authors": [
+        "Guangba Yu",
+        "Pengfei Chen",
+        "Hongyang Chen",
+        "Zijie Guan",
+        "Zicheng Huang",
+        "Linxiao Jing",
+        "Tianjun Weng",
+        "Xinmeng Sun",
+        "Xiaoyun Li"
+      ],
+      "year": 2021,
+      "venue": "Proceedings of the Web Conference 2021",
+      "publication_status": "Published peer-reviewed conference paper; foundational exception to 2022–2026 preference",
+      "verified_url": "https://github.com/IntelligentDDS/MicroRank",
+      "additional_urls": [
+        "https://doi.org/10.1145/3442381.3449905",
+        "https://archives.iw3c2.org/www2021/program/papers/",
+        "https://yuxiaoba.github.io/publications/"
+      ],
+      "methodology": "Normal/abnormal trace evidence, PageRank weighting and extended spectrum analysis rank latency suspects.",
+      "dataset": "Official WWW program abstract states one open-source system and one production system, with single- and simultaneous-two-root-cause evaluation. Dataset identities and detailed setup not extracted.",
+      "evaluation_metrics": [
+        "Recall (official WWW abstract); exact cutoff and full metric definitions not extracted"
+      ],
+      "limitations": {
+        "author_reported": "Repository warns anomaly detector transfer and accuracy in large service systems may be problematic.",
+        "reviewer_inference": "Trace-only method needs explicit missing-trace stress testing."
+      },
+      "relevance": "Foundational trace-based comparator.",
+      "verification_depth": "Author repository/publication list and official WWW program metadata/abstract verified. Primary evaluation full text remains inaccessible; abstract evidence is not full evaluation verification.",
+      "accessed_date": "2026-12-24",
+      "access_attempts": [
+        {
+          "url": "https://dl.acm.org/doi/10.1145/3442381.3449905",
+          "outcome": "Web retrieval unavailable; no publisher access bypass attempted"
+        },
+        {
+          "url": "https://yuxiaoba.github.io/files/WWW21/microrank.pdf",
+          "outcome": "Author-linked PDF web retrieval unavailable"
+        },
+        {
+          "url": "https://github.com/IntelligentDDS/MicroRank/blob/main/WWW2021_MicroRank.pdf",
+          "outcome": "Public repository file page accessible; PDF text not exposed"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/IntelligentDDS/MicroRank/main/WWW2021_MicroRank.pdf",
+          "outcome": "Web PDF retrieval unavailable; standard urllib read-only fallback failed DNS resolution (Errno 11001)"
+        }
+      ]
+    },
+    {
+      "id": "rca-05",
+      "title": "OpenRCA: Can Large Language Models Locate the Root Cause of Software Failures?",
+      "authors": [
+        "Junjielong Xu",
+        "Qinan Zhang",
+        "Zhiqing Zhong",
+        "Shilin He",
+        "Chaoyun Zhang",
+        "Qingwei Lin",
+        "Dan Pei",
+        "Pinjia He",
+        "Dongmei Zhang",
+        "Qi Zhang"
+      ],
+      "year": 2025,
+      "venue": "International Conference on Learning Representations (ICLR)",
+      "publication_status": "Published peer-reviewed conference paper",
+      "verified_url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d29b8d53678015079e1d245c023e49d2-Paper-Conference.pdf",
+      "additional_urls": [
+        "https://microsoft.github.io/OpenRCA/"
+      ],
+      "methodology": "Telemetry-grounded LLM benchmark with component/reason/time query tasks and code-executing RCA agent.",
+      "dataset": "335 Telecom, Bank and Market cases; roughly 68 GB telemetry. Telecom lacks logs. Appendix identifies source telemetry CC BY-NC 4.0.",
+      "evaluation_metrics": [
+        "Complete-answer accuracy",
+        "Partial correctness"
+      ],
+      "limitations": {
+        "author_reported": "Task complexity and tool execution constrain examined agents.",
+        "reviewer_inference": "Agent tasks are not directly interchangeable with service-ranking evaluation; noncommercial data terms constrain startup reuse."
+      },
+      "relevance": "Potential external-validity dataset after a small resource/licensing feasibility study.",
+      "verification_depth": "Conference PDF: authors, dataset, evaluation and appendix modality/license details read.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-06",
+      "title": "Eadro: An End-to-End Troubleshooting Framework for Microservices on Multi-source Data",
+      "authors": [
+        "Cheryl Lee",
+        "Tianyi Yang",
+        "Zhuangbin Chen",
+        "Yuxin Su",
+        "Michael R. Lyu"
+      ],
+      "year": 2023,
+      "venue": "45th IEEE/ACM International Conference on Software Engineering (ICSE)",
+      "publication_status": "Published peer-reviewed conference paper",
+      "verified_url": "https://zbchern.github.io/papers/icse23c.pdf",
+      "additional_urls": [
+        "https://arxiv.org/abs/2302.05092",
+        "https://conf.researchr.org/details/icse-2023/icse-2023-technical-track/114/Eadro-An-End-to-End-Troubleshooting-Framework-for-Microservices-on-Multi-source-Data"
+      ],
+      "methodology": "Modality-specific encoders, gated fusion, dependency-aware graph attention and joint detection/localization learning.",
+      "dataset": "TrainTicket and SocialNetwork with injected faults.",
+      "evaluation_metrics": [
+        "Detection precision/recall/F1",
+        "HR@1/3/5",
+        "NDCG@3/5"
+      ],
+      "limitations": {
+        "author_reported": "Two simulated datasets limit generalizability; reproduced baselines may differ from originals.",
+        "reviewer_inference": "Retraining and cross-incident splits must be controlled when adapting this supervised comparator."
+      },
+      "relevance": "Prior multimodal graph fusion and coupled detection/localization; include a practical adaptation only if resources permit.",
+      "verification_depth": "Primary author PDF: authors/methods, experiment setup/metrics/threats; official conference entry checked.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-07",
+      "title": "Nezha: Interpretable Fine-Grained Root Causes Analysis for Microservices on Multi-modal Observability Data",
+      "authors": [
+        "Guangba Yu",
+        "Pengfei Chen",
+        "Yufeng Li",
+        "Hongyang Chen",
+        "Xiaoyun Li",
+        "Zibin Zheng"
+      ],
+      "year": 2023,
+      "venue": "31st ACM Joint European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)",
+      "publication_status": "Published peer-reviewed conference paper",
+      "verified_url": "https://yuxiaoba.github.io/files/FSE23/nezha.pdf",
+      "additional_urls": [
+        "https://doi.org/10.1145/3611643.3616249"
+      ],
+      "methodology": "Homogeneous event representation and event-graph pattern differences between healthy and faulty periods yield interpretable causes.",
+      "dataset": "OnlineBoutique and TrainTicket.",
+      "evaluation_metrics": [
+        "Service-level AS@k",
+        "Inner-service-level AIS@k"
+      ],
+      "limitations": {
+        "author_reported": "Depends on representative healthy data and trace IDs in logs; faults without abnormal patterns may be missed.",
+        "reviewer_inference": "Interpretability must be compared against this existing mechanism, not asserted as a new feature."
+      },
+      "relevance": "Strong counterexample to broad claims of novel explainable multimodal RCA.",
+      "verification_depth": "Primary author PDF: complete citation, method, experiment setup/metrics and threats read.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-08",
+      "title": "CausalRCA: Causal inference based precise fine-grained root cause localization for microservice applications",
+      "authors": [
+        "Ruyue Xin",
+        "Peng Chen",
+        "Zhiming Zhao"
+      ],
+      "year": 2023,
+      "venue": "Journal of Systems and Software 203, Article 111724",
+      "publication_status": "Published peer-reviewed journal article; initial preprint 2022",
+      "verified_url": "https://arxiv.org/abs/2209.02500",
+      "additional_urls": [
+        "https://doi.org/10.1016/j.jss.2023.111724",
+        "https://pure.uva.nl/ws/files/166189852/CausalRCA.pdf",
+        "https://www.sciencedirect.com/science/article/pii/S016412122300119X"
+      ],
+      "methodology": "Gradient-based weighted causal-structure learning and graph inference localize root-cause metrics.",
+      "dataset": "Sock Shop with injected CPU, memory and network faults.",
+      "evaluation_metrics": [
+        "AC@k",
+        "Avg@5"
+      ],
+      "limitations": {
+        "author_reported": "Input-data dependence; large-system causal graph construction cost remains open.",
+        "reviewer_inference": "A learned causal graph is not equivalent to a trace-derived call graph; account for model assumptions."
+      },
+      "relevance": "Fine-grained metrics comparator and graph semantics reference.",
+      "verification_depth": "arXiv primary metadata/full PDF methods, dataset, evaluation and limitations; university published-version metadata verified.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-09",
+      "title": "Root Cause Analysis for Microservice System based on Causal Inference: How Far Are We?",
+      "authors": [
+        "Luan Pham",
+        "Huong Ha",
+        "Hongyu Zhang"
+      ],
+      "year": 2024,
+      "venue": "39th IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+      "publication_status": "Published peer-reviewed conference paper; full-text title uses 'Microservices' instead of 'Microservice System'",
+      "verified_url": "https://arxiv.org/html/2408.13729v2",
+      "additional_urls": [
+        "https://doi.org/10.1145/3691620.3695065",
+        "https://conf.researchr.org/details/ase-2024/ase-2024-research/57/Root-Cause-Analysis-for-Microservice-System-based-on-Causal-Inference-How-Far-Are-We"
+      ],
+      "methodology": "Empirical comparison of nine causal discovery and twenty-one RCA methods.",
+      "dataset": "Synthetic causal generators; Sock Shop, Online Boutique and Train Ticket metrics.",
+      "evaluation_metrics": [
+        "Graph F1/F1-S",
+        "Structural Hamming Distance",
+        "AC@k",
+        "Avg@k",
+        "Running time"
+      ],
+      "limitations": {
+        "author_reported": "Results vary with data length, parameters, application and faults; synthetic success may not transfer.",
+        "reviewer_inference": "Benchmark selection and tuning fairness are part of the research contribution's credibility."
+      },
+      "relevance": "Justifies multiple systems, CPU-cost reporting and simple statistical comparators.",
+      "verification_depth": "Primary full HTML: metadata, datasets, metrics, findings and threats; official ASE entry checked.",
+      "accessed_date": "2026-12-24"
+    },
+    {
+      "id": "rca-10",
+      "title": "TORAI: Multi-source Root Cause Analysis for Blind Spots in Microservice Service Call Graph",
+      "authors": [
+        "Luan Pham",
+        "Huong Ha",
+        "Xiuzhen Zhang",
+        "Hongyu Zhang"
+      ],
+      "year": 2026,
+      "venue": "Proceedings of the ACM on Software Engineering 3, FSE, Article FSE130",
+      "publication_status": "Peer-reviewed FSE 2026 research paper; publication metadata present in primary manuscript",
+      "verified_url": "https://arxiv.org/html/2604.13522v2",
+      "additional_urls": [
+        "https://doi.org/10.1145/3808137",
+        "https://conf.researchr.org/details/fse-2026/fse-2026-research-papers/64/TORAI-Multi-Source-Root-Cause-Analysis-for-Blind-Spots-in-the-Microservice-Service-C"
+      ],
+      "methodology": "Available-telemetry severity scoring, symptom clustering, causal ranking, rank aggregation and hypothesis tests; no service call graph required.",
+      "dataset": "270 cases across Online Boutique, Sock Shop and Train Ticket; additional real-world cases. Sock Shop lacks traces by default.",
+      "evaluation_metrics": [
+        "AC@k",
+        "Avg@k",
+        "Running time",
+        "Robustness across 0%-100% trace-unavailable services"
+      ],
+      "limitations": {
+        "author_reported": "Assumes distribution-changing root-cause indicators; deployment, collection and fault selection limit external validity.",
+        "reviewer_inference": "Evidence freshness, calibrated abstention and correlated multimodal outages need direct comparison rather than claimed absence from all prior work."
+      },
+      "relevance": "Direct incomplete-observability comparator; blind-spot RCA already exists.",
+      "verification_depth": "Primary full HTML metadata/method/datasets/metrics/blind-spot sensitivity/threats plus official FSE program verified.",
+      "accessed_date": "2026-12-24"
+    }
+  ]
+}
