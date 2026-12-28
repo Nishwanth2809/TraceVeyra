@@ -2,6 +2,8 @@
 
 ## Unreleased — 2026-12-24
 
+- Added standing authorization to commit completed, checked features/fixes/documentation milestones locally, with scoped staging and hash reporting. Remote publication and major-feature learning gates remain separate.
+
 - Established LEARNING_PROGRESS.md with pending Day 1 assessment, separate task evidence and review-relative revision checkpoints. Preserved existing work and reverified 32 baseline tests; no application repair or learner mastery claimed.
 
 - Consolidated master instructions in AGENTS.md and synchronized development/learning roadmaps with 20 paired tasks and a mandatory independent exercise/review gate for major features.

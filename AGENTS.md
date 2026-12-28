@@ -1,5 +1,7 @@
 # TraceVeyra persistent development and learning framework
 
+Standing Git authorization: the user requests a local commit after every completed feature, fix or coherent documentation/learning milestone updated by the assistant. Run relevant checks, inspect the diff, stage only intended files and make a descriptive scoped commit without asking again. Record actual verification and report the commit hash. Do not commit secrets, unrelated user changes or unfinished work as completed; preserve the learner submission/review gate. This authorizes local commits only, not pushing, publishing, deploying, amending or rewriting existing history. Report any blocked commit honestly and preserve pending changes.
+
 Read LEARNING_PROGRESS.md at session start alongside the roadmaps and development progress. It records submitted evidence, pending assessment, assistance level and relative revision checkpoints; do not advance a learner gate from software completion alone.
 
 Team Socratic: three B.Tech CSE (AI & ML) developers; intermediate experience; ten-week planning horizon and ₹0 infrastructure budget. Academic title and roadmap are in PROJECT_PLAN.md.
@@ -22,7 +24,7 @@ Research: verify paper metadata and provenance; claim no novelty before comparis
 
 Use environment configuration, typed boundaries, parameterized queries, bounded ingestion and retention, structured errors and explicit database cleanup. Never commit credentials or .env files. Local-only Host checks are not authentication.
 
-For each completed phase update progress, roadmap and changelog with actual features, commands/results, limitations, next steps and a suggested commit message. Explain the mechanism, choices, alternatives, important code, testing, industry use and viva questions. Formal documents and publication results remain pending until produced and verified.
+For each completed phase update progress, roadmap and changelog with actual features, commands/results, limitations and next steps; commit the completed coherent changes under the standing authorization and report the resulting hash/message. Explain the mechanism, choices, alternatives, important code, testing, industry use and viva questions. Formal documents and publication results remain pending until produced and verified.
 
 ## Master project requirements
 
@@ -83,4 +85,4 @@ Test normal/invalid/missing/stale/skewed inputs, mixed workflows, replay identit
 
 DEVELOPMENT_ROADMAP.md and LEARNING_ROADMAP.md are the canonical paired ten-week schedule, using exactly the same T01–T20 IDs/week/title. Each development task links to its learning objectives, independent exercise and evaluation criteria. Add subtasks to both maps in the same edit and record dependencies/verification; no unmapped major work. Weekly time is provisional until the user confirms availability. Replan scope, not evidence or learner gates, if time is short. Aim for an end-to-end MVP before advanced pages/models; publication-ready draft is a goal, acceptance is not promised.
 
-Use separate learning states: unassessed, concepts introduced, exercise assigned, submitted, revision needed, independently demonstrated; and software states: planned, draft, verified within scope, blocked. Do not invent quiz scores or certify mastery from assistant-generated code. Every session ends with evidence-backed progress, remaining issues, next eligible learning step and commit recommendation; no commits or public actions are implied by a suggested message.
+Use separate learning states: unassessed, concepts introduced, exercise assigned, submitted, revision needed, independently demonstrated; and software states: planned, draft, verified within scope, blocked. Do not invent quiz scores or certify mastery from assistant-generated code. Every session ends with evidence-backed progress, remaining issues, next eligible learning step and actual local commit results for completed milestones. Suggested messages do not establish a commit occurred; use Git verification. Public actions remain separately authorized.

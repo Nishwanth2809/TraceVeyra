@@ -1,5 +1,13 @@
 # Development progress
 
+## Standing local-commit workflow
+
+The user explicitly requested commits for every updated feature. Recorded persistent authorization in AGENTS.md and CONTRIBUTING.md for completed, verified local feature/fix/documentation milestones; it does not authorize push, public deployment, history rewriting or bypassing independent learning exercises.
+
+Committed the earlier framework, paired roadmaps, Day 1 assessment/learning log and ingestion review as 8bade1d (docs: establish learning framework and ingestion review), 13 documentation files. Checked 20 paired roadmap entries, local documentation links, whitespace and absence of application/source/test changes before that commit. The first sandboxed staging attempt was blocked by read-only .git permissions; the authorized elevated local Git operation succeeded. Application behavior and known ingestion defects remain unchanged. No new runtime test result is claimed for this documentation-only commit task; the prior executed 32-test baseline remains recorded above/below.
+
+This workflow-policy update is committed separately with a descriptive maintenance message. Verify Git status/log for its actual hash rather than inventing a self-referential commit ID. Next learning action remains T01 user answers/A01 exercise; no remote action performed.
+
 ## Day 1 resumption — learner submission still pending
 
 Reviewed instructions, paired roadmaps, progress/inventory and source at d99679f. Git still has the same two commits; application/source/test/requirements diff remains empty. Existing uncommitted documentation edits were preserved. No independent Day 1 answers or exercise submission were found, and LEARNING_PROGRESS.md did not exist. Created it to record learning states, unassessed topics, submission gates and review-relative revision intervals; no knowledge score or demonstrated misconception was invented.
