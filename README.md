@@ -1,5 +1,7 @@
 # TraceVeyra academic lab 0.1
 
+Current working framework: [AGENTS.md](AGENTS.md), paired [development](DEVELOPMENT_ROADMAP.md) / [learning](LEARNING_ROADMAP.md) roadmaps, and [Day 1 assessment](docs/learning/DAY_01_ASSESSMENT.md). The user-exercise/review gate precedes major feature integration. A local Git repository now exists; the new ingestion draft has [confirmed defects](docs/testing/INGESTION_REVIEW_2026-12-24.md) despite the 32-test baseline passing. Do not treat ingestion as verified or build on its stored rows before reviewed repair.
+
 Learning path: start with [logs, metrics and traces](docs/learning/01-logs-metrics-traces.md), then run `python -m traceveyra.telemetry.lesson`. This labeled fixture demonstrates the new internal contracts and evidence timing policy; collected-telemetry ingestion is the next component. The current integrated suite passes 32 tests.
 
 > Current progress (2026-12-24): the starter below is preserved. A separate [experiment-plan validator](docs/research/EXPERIMENT_PROTOCOL.md) and [20-paper initial literature register](docs/research/README.md) are now available. The combined test suite passes 21 tests and the starter API smoke passes. Clean full-app environment reproduction and browser/responsive checks remain unverified. No benchmark experiments or public deployment have occurred. See [progress](DEVELOPMENT_PROGRESS.md), [roadmap](PROJECT_PLAN.md), [architecture](ARCHITECTURE.md), [tools inventory](SKILLS_INVENTORY.md) and [prototype audit](docs/testing/PROTOTYPE_AUDIT.md).

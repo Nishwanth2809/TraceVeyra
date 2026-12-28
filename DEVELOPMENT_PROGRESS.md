@@ -1,5 +1,27 @@
 # Development progress
 
+## Day 1 resumption — learner submission still pending
+
+Reviewed instructions, paired roadmaps, progress/inventory and source at d99679f. Git still has the same two commits; application/source/test/requirements diff remains empty. Existing uncommitted documentation edits were preserved. No independent Day 1 answers or exercise submission were found, and LEARNING_PROGRESS.md did not exist. Created it to record learning states, unassessed topics, submission gates and review-relative revision intervals; no knowledge score or demonstrated misconception was invented.
+
+Re-ran python -m unittest -v: 32 tests passed in 4.355s. This is baseline verification, not coverage of the known ingestion failures. Executed a tiny illustrative receipt-shape example: complete receipt returned 50; missing total produced a caught KeyError. No feature, ingestion repair, learner solution or research experiment implemented. The previous ingestion probes were not repeated against unchanged code; their failures remain open in the repository review.
+
+Next action: learner answers a small first group of architecture/missingness/time questions, then submits A01 code/pseudocode/tests. Mentor reviews that evidence, tests the actual submission and guides revision before T02/T03 integration. End-to-end pipeline, faculty rubric and confirmed weekly capacity remain pending. Suggested commit: docs: track Day 1 learning progress and revision checkpoints. No commit or external action performed.
+
+## 2026-12-24 — Cross-assistant repository review and learning-first consolidation
+
+The user requested a persistent master framework/paired roadmaps, then asked that work done with Claude be analyzed before continuing. Inspected live Git and actual source before reconciling the plan. A local repository now exists on master with ad3a290 (baseline) and d99679f (ingestion draft); working tree was clean before this session's documentation edits; no remote configured. Prior statements about absent Git metadata describe earlier audit time only.
+
+The new commit changes app.py only: IngestRecord plus POST /api/ingest and server-generated timestamps. It lacks accompanying tests/docs and does not reuse the validated telemetry models. Isolated temporary-database probes reproduced dropped log/signal fields, response/storage ID mismatch (returned-ID replay 404), actual stored-row replay 500, CSV after ingestion 500, and permissive empty/naive/no-signal/extra-field inputs accepted with 200. Caller-supplied ingested_at was overridden. Existing real incidents.sqlite3 was not used/modified. Full details and source lines: docs/testing/INGESTION_REVIEW_2026-12-24.md.
+
+Ran python -m unittest -v: 32/32 passed, 4.140s; original scripts/audit_api.py passed. These checks do not call ingestion and therefore do not cover its mixed-workflow failure. No runtime feature, repair, migration, rollback or Git commit was made in this session. Only project documentation changed/was added. New documentation links and paired task metadata are checked separately; historical tests are not presented as ingestion acceptance.
+
+AGENTS.md is now the master development/research/deployment/learning framework. DEVELOPMENT_ROADMAP.md and LEARNING_ROADMAP.md have matching T01–T20 IDs/week/titles across ten relative weeks. This new learning cycle supersedes the earlier weekly schedule without erasing implementation history. Exact faculty rubric and weekly time remain unconfirmed; 12–15h/person/week is a labeled planning assumption. Incomplete data is a core architecture/research requirement; all added learning topics are mapped. Existing code/software status and learner mastery are tracked independently.
+
+Current gate: Day 1 assessment and architecture explanation in docs/learning/DAY_01_ASSESSMENT.md; no independent user submission or score exists yet. Before a major feature, teach → explain internals → small example → independent user exercise → review/revision → integrate → test/document. Pause dependent integration until the user submits and review is completed. Read-only review/docs may continue. The architecture explanation includes the newly discovered ingestion draft and its defects.
+
+Immediate next: T01 user answers/A01 scratch exercise; T02 contract/schema/timestamp reasoning; T03 reviewed repair of ingestion storage/payload/ID/validation before connecting real telemetry. Keep the rest of the code intact. Earlier research-source, environment and browser limitations remain open. Suggested documentation commit: docs: consolidate learning framework and review ingestion draft. Do not create the commit without a concrete request. Specialized agents were attempted but could not finish due service availability; the main agent completed the consolidation/review. No independent reviewer approval is claimed for this session.
+
 ## 2026-12-24 — Lesson 1 and first Phase 3 telemetry contract
 
 User requested fundamentals of logs/metrics/traces and a step-by-step next component. Added docs/learning/01-logs-metrics-traces.md and recorded the learning-first preference in AGENTS.md.

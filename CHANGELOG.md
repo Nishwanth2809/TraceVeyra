@@ -2,6 +2,11 @@
 
 ## Unreleased — 2026-12-24
 
+- Established LEARNING_PROGRESS.md with pending Day 1 assessment, separate task evidence and review-relative revision checkpoints. Preserved existing work and reverified 32 baseline tests; no application repair or learner mastery claimed.
+
+- Consolidated master instructions in AGENTS.md and synchronized development/learning roadmaps with 20 paired tasks and a mandatory independent exercise/review gate for major features.
+- Added ungraded Day 1 architecture assessment and repository review of ingestion commit d99679f; reproduced lossy persistence, ID mismatch and mixed replay/export failures in an isolated database. Updated stale API/architecture descriptions. Application code preserved; 32 baseline tests and original API smoke still pass.
+
 - Added validated internal telemetry records, UTC/as-of evidence states, a labeled teaching fixture CLI and Lesson 1 on logs, metrics and traces.
 - Added 11 telemetry tests; integrated suite passes 32 tests. Fixed UTC conversion overflow found in independent review. No ingestion/OTLP compatibility claimed.
 

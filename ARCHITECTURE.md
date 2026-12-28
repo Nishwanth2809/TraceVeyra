@@ -1,5 +1,7 @@
 # TraceVeyra architecture
 
+Current-code update (2026-12-24): commit d99679f adds a draft /api/ingest handler to the root FastAPI app. It stamps a backend time but stores only envelope fields in the simulator incident table. Isolated checks confirm data loss, inconsistent response/storage IDs and replay/export failures after ingestion. It is not a verified complete ingestion path and does not use the newer telemetry dataclasses. See [review](docs/testing/INGESTION_REVIEW_2026-12-24.md) and [current architecture lesson](docs/learning/DAY_01_ASSESSMENT.md). Proposed target diagrams below remain proposals. Incomplete-data provenance/quality requirements and learning gates are defined in AGENTS.md; do not connect downstream analysis to the lossy draft before reviewed repair.
+
 Status: proposed target, following the Phase 0/1 audit. The existing prototype remains unchanged. Team: Socratic, three developers, ten weeks, local-first and ₹0 infrastructure budget.
 
 ## Existing prototype
