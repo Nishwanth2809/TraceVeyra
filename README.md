@@ -1,42 +1,42 @@
-# TraceVeyra academic lab 0.1
+# TraceVeyra
 
-Current working framework: [AGENTS.md](AGENTS.md), paired [development](DEVELOPMENT_ROADMAP.md) / [learning](LEARNING_ROADMAP.md) roadmaps, and [Day 1 assessment](docs/learning/DAY_01_ASSESSMENT.md). The user-exercise/review gate precedes major feature integration. A local Git repository now exists; the new ingestion draft has [confirmed defects](docs/testing/INGESTION_REVIEW_2026-12-24.md) despite the 32-test baseline passing. Do not treat ingestion as verified or build on its stored rows before reviewed repair.
+Local incident-diagnosis prototype with a FastAPI backend, an isolated Node.js checkout simulation and an Isolation Forest baseline. The interface supports simulated faults, evidence masks, incident history, replay and CSV export. No real payments are made.
 
-Learning path: start with [logs, metrics and traces](docs/learning/01-logs-metrics-traces.md), then run `python -m traceveyra.telemetry.lesson`. This labeled fixture demonstrates the new internal contracts and evidence timing policy; collected-telemetry ingestion is the next component. The current integrated suite passes 32 tests.
+## Run locally
 
-> Current progress (2026-12-24): the starter below is preserved. A separate [experiment-plan validator](docs/research/EXPERIMENT_PROTOCOL.md) and [20-paper initial literature register](docs/research/README.md) are now available. The combined test suite passes 21 tests and the starter API smoke passes. Clean full-app environment reproduction and browser/responsive checks remain unverified. No benchmark experiments or public deployment have occurred. See [progress](DEVELOPMENT_PROGRESS.md), [roadmap](PROJECT_PLAN.md), [architecture](ARCHITECTURE.md), [tools inventory](SKILLS_INVENTORY.md) and [prototype audit](docs/testing/PROTOTYPE_AUDIT.md).
+Install Python and Node.js and make sure both are on PATH. The starter recommends Python 3.12 and Node.js 22 or 24; the existing test baseline was also exercised on Python 3.11.9 and Node.js 20.19.6. Use a supported Node LTS for a new environment.
 
-Research planning tool (Python standard library only; does not run the lab or experiments):
+On Windows, run `start.cmd`, or use PowerShell from the repository root:
 
 ```powershell
-python -m traceveyra.research.protocol experiments/plans/planning-fixture.json
-python -m unittest tests.test_protocol -v
-python scripts/build_literature.py --check
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-Use Python 3.12 and Node.js 22 or 24. On Windows extract the folder and run start.cmd. First setup needs internet to install Python packages. When startup completes open http://127.0.0.1:8000 (API docs at /docs). Stop with Ctrl+C.
+Open http://127.0.0.1:8000 and API documentation at http://127.0.0.1:8000/docs. Stop with Ctrl+C. The application creates a local ignored `incidents.sqlite3` database. It does not currently load environment variables from a .env file.
 
-Manual Windows PowerShell setup
+On Linux/macOS, create an environment with `python3.12 -m venv .venv`, install the same requirements with `.venv/bin/python -m pip install -r requirements.txt`, then run `.venv/bin/python app.py`. A clean installation of every pinned dependency has not yet been independently verified.
 
-    py -3.12 -m venv .venv
-    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe -m unittest -v
-    .\.venv\Scripts\python.exe app.py
+## Use the incident lab
 
-On Linux or macOS create the environment using python3.12 -m venv .venv and run the same Python commands using .venv/bin/python.
+Run No fault, then an Activation timeout. All payments/access are simulated. Change the evidence mode to hide logs or use HTTP status only. Replay reanalyzes stored evidence; CSV export evaluates stored simulator incidents in three modes. The current model retrains on startup, so replay across restarts is not a frozen historical decision.
 
-## First experiment
+## Tests and executable examples
 
-Run No fault and then Activation timeout. Expect one simulated charge, no access and Activation as a likely suspect. Switch to Hide logs and HTTP status only. Replay uses the selected stored request. Only Run checkout creates a new incident. A status-only tie should return Inconclusive. CSV export re-evaluates each stored request in all three modes using the current model. Restarting retrains the model. Delete incidents.sqlite3 with the server stopped to clear history.
+```powershell
+python -m unittest -v
+node --check services.mjs
+python -m traceveyra.telemetry.lesson
+python -m traceveyra.research.protocol experiments/plans/planning-fixture.json
+```
 
-## Scope and limitations
+The telemetry lesson prints clearly labeled fixtures. The research CLI validates a plan only; it does not run models or benchmarks. The API smoke script, `python scripts/audit_api.py`, additionally requires httpx (the tested environment used httpx 0.28.1). It creates a separate temporary database.
 
-Three HTTP endpoints share one temporary Node process per trial. Requests run sequentially. Payment and access are counters, no external systems or genuine payments. Custom timings and event logs substitute for OpenTelemetry in this first version. No Git correlation, automated recovery, or production monitoring. Local use only.
+## Current limitations
 
-Isolation Forest learns normal own-time for each service. A delay requires both an outlier and more than twice the median. Fixed score = 0.45 delay + 0.35 local error log + 0.20 failed status. Adaptive score divides by available weight. Below 0.70 or with less than 0.10 separation the method abstains. These are illustrative thresholds. With a global mask, normalization can change abstention but cannot change the ordering. This is a baseline, not evidence of research novelty. Timing tests may vary under CPU load.
+Three simulated HTTP services share one disposable Node process per trial. Instrumentation is custom, not a live OpenTelemetry pipeline. Scores express weighted evidence, not calibrated probabilities. Availability-only renormalization cannot meaningfully change service ordering under a common mask. No production monitoring, authentication or automatic recovery is implemented. Keep this application local-only.
 
-## Next milestones
+POST /api/ingest is an incomplete draft: it discards signal payload fields, returns an ID different from the stored ID and places telemetry into the simulator incident table. After such ingestion, replay/export can fail. Avoid this endpoint until corrected. The existing 32-test baseline and original API smoke do not cover that mixed workflow. An empty evidence list is also incorrectly labeled Healthy by the inherited ranking engine.
 
-1. Validate the UI and API on Windows. Pin a model snapshot and save run metadata before comparing results.
-2. Replace manual instrumentation with OpenTelemetry and independent services. Model per-service outages and stale data.
-3. Evaluate on held-out incidents, including RCAEval RE2-OB. Compare accuracy, abstention rate and latency with fixed weighting using separately tuned thresholds. Never feed fault labels to ranking.
+Runtime requirements are direct pins rather than a full transitive lock. Timing-based tests may vary under load. No benchmark accuracy or research novelty is claimed.

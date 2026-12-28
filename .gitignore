@@ -10,3 +10,26 @@ node_modules/
 .pytest_cache/
 artifacts/
 datasets/
+
+# Publish only runtime/test sources, their fixture, and the setup README.
+# Project instructions, progress, research notes and agent catalogs stay local.
+/*
+!/.gitignore
+!/README.md
+!/app.py
+!/engine.py
+!/index.html
+!/requirements.txt
+!/services.mjs
+!/start.cmd
+!/test_lab.py
+!/traceveyra/
+!/tests/
+!/scripts/
+!/experiments/
+/scripts/*
+!/scripts/audit_api.py
+/experiments/*
+!/experiments/plans/
+/experiments/plans/*
+!/experiments/plans/planning-fixture.json

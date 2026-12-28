@@ -1,9 +1,0 @@
-PASS home, OpenAPI, docs, empty history
-PASS invalid scenario/mode, Host/Origin rejection, unknown replay
-PASS Healthy: full diagnosis, identical replay, status=Healthy, log masking
-PASS Activation: full diagnosis, identical replay, status=Inconclusive, log masking
-PASS Payments: full diagnosis, identical replay, status=Inconclusive, log masking
-PASS Checkout: full diagnosis, identical replay, status=Checkout, log masking
-PASS history ordering and CSV export (12 rows + header)
-PASS isolated temporary database cleanup
-API smoke audit passed; no production-readiness or accuracy claim.
